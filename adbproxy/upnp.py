@@ -1,5 +1,5 @@
 import logging
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from datetime import timedelta
@@ -79,7 +79,7 @@ class UPnP:
         lan_addr: tuple[IPv4Address, int],
         description: str = "UPnP",
         protocol: str = "TCP",
-    ) -> AsyncIterator[PortMapping]:
+    ) -> AsyncGenerator[PortMapping]:
         last_err: UpnpError | None = None
         ext_port: int | None = None
         for _ in range(_PORT_MAPPING_RETRIES):
