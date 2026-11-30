@@ -2,7 +2,7 @@ import asyncio
 import secrets
 import socket
 import string
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import AbstractAsyncContextManager, AsyncExitStack, asynccontextmanager
 from ipaddress import IPv4Address, IPv6Address
 from typing import Any, TypeVar
@@ -13,7 +13,7 @@ IPAddressT = TypeVar("IPAddressT", IPv4Address, IPv6Address)
 
 
 @asynccontextmanager
-async def gather_contexts(*cms: AbstractAsyncContextManager[Any]) -> AsyncIterator[list[Any]]:
+async def gather_contexts(*cms: AbstractAsyncContextManager[Any]) -> AsyncGenerator[list[Any]]:
     """Enter several async context managers concurrently; exit in reverse order on exit.
 
     Usage:
