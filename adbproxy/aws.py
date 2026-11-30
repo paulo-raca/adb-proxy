@@ -3,7 +3,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import re
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from importlib.resources import files
 from typing import TYPE_CHECKING, Any
@@ -164,7 +164,7 @@ async def upload(
     name: str,
     type: UploadTypeType,
     data: bytes,
-) -> AsyncIterator[str]:
+) -> AsyncGenerator[str]:
     # Create the upload placeholder
     upload_info = (await client.create_upload(projectArn=project_arn, name=name, type=type))["upload"]
     arn = upload_info["arn"]
