@@ -7,7 +7,7 @@ authors = [{ name = "Paulo Costa" }]
 requires-python = ">=3.10"
 dependencies = [
     "argcomplete>=3.8.0",
-    "asyncssh>=2.24.1",
+    "asyncssh>=2.24.2",
     "PyYAML>=6.0",
 ]
 
