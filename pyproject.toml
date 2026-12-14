@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [{ name = "Paulo Costa" }]
 requires-python = ">=3.10"
 dependencies = [
-    "argcomplete>=3.8.0",
+    "argcomplete>=3.9.1",
     "asyncssh>=2.24.2",
     "PyYAML>=6.0",
 ]
@@ -26,8 +26,8 @@ adbproxy = "adbproxy:main"
 
 [dependency-groups]
 dev = [
-    "ruff>=0.17.6",
-    "ty>=0.0.113",
+    "ruff>=0.17.7",
+    "ty>=1.4.0",
     "pre-commit>=4.6.2",
     "types-aiobotocore-devicefarm",
 ]
