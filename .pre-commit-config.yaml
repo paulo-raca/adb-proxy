@@ -26,6 +26,7 @@ repos:
       - id: check-merge-conflict
       - id: check-toml
       - id: check-yaml
+      - id: check-json
 
   - repo: https://github.com/rbubley/mirrors-prettier
     rev: v3.10.3
