@@ -11,15 +11,12 @@ repos:
     hooks:
       - id: uv-lock
 
-  - repo: local
+  - repo: https://github.com/astral-sh/ty-pre-commit
+    # ty version.
+    rev: v1.5.0
     hooks:
       - id: ty
-        name: ty
-        entry: uv run --all-extras ty check
-        language: system
-        types: [python]
-        pass_filenames: false
-        require_serial: true
+        args: [--locked, --all-extras]
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -29,3 +26,8 @@ repos:
       - id: check-merge-conflict
       - id: check-toml
       - id: check-yaml
+
+  - repo: https://github.com/rbubley/mirrors-prettier
+    rev: v3.10.3
+    hooks:
+      - id: prettier
