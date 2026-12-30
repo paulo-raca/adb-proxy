@@ -6,7 +6,6 @@
   <img src="docs/hero.svg" alt="ADB Proxy" width="100%">
 </p>
 
-
 ## Quick intro
 
 ADB, the Android Debug Bridge, is what allows an Android device to talk to a computer for transferring files, installing apps, debugging, etc.
@@ -26,7 +25,6 @@ To address this scenario, ADB-Proxy connects to two ADB servers and bridges them
 
 When ADB-Proxy is running, the device appears to be attached to both computers.
 
-
 ## Installation
 
 Requires Python 3.14+. The easiest way is to install with [pipx](https://pipx.pypa.io/) or [uv](https://docs.astral.sh/uv/) from the git sources:
@@ -44,7 +42,6 @@ pipx install 'git+https://github.com/paulo-raca/adb-proxy.git[devicefarm,upnp]'
 # or
 uv tool install 'git+https://github.com/paulo-raca/adb-proxy.git[devicefarm,upnp]'
 ```
-
 
 ## Usage
 
@@ -110,7 +107,6 @@ user@mycomputer$    adbproxy listen-reverse --ngrok
 user@othercomputer$ adbproxy connect-reverse ngrok_host:ngrok_port      # listen-reverse prints the host and port
 ```
 
-
 ### AWS DeviceFarm
 
 > **Note**
@@ -145,7 +141,6 @@ adbproxy devicefarm --project="MyProject" --device-pool="Top Devices" --ngrok
 adbproxy devicefarm --project="MyProject" --device-pool="Top Devices" -J user@gatewaycomputer gateway_ip:port
 ```
 
-
 ### Hostshell
 
 ADB-Proxy exposes a special command — `shell:hostshell` — that runs a shell on the **proxy machine itself** instead of on the device. Useful for debugging the host where the device lives, running a quick `adb` command in the device's environment, or poking around without opening a separate SSH session.
@@ -167,7 +162,6 @@ When tunneled over a real `sshd` (e.g. via `-J`), the prompt env vars are only p
 AcceptEnv PS1 PROMPT_COMMAND
 ```
 
-
 ## Interactive session with `scrcpy`
 
 ADB connections are nice, but an interactive screen you can see and click is essential. [Genymobile's scrcpy](https://github.com/Genymobile/scrcpy) fills that gap.
@@ -183,11 +177,10 @@ Equivalent to running scrcpy with `-b384k -m960`:
 - `-b384k`: 384 kbps bitrate (heavily influences image quality)
 - `-m960`: resize screen to half its normal size, e.g. 1920 → 960 (heavily influences latency)
 
-
 ## Other options
 
 - `--no-adb-reverse` — disables forwarding of reverse-connection ADB streams (device → host). Use when the device shouldn't be able to open back-channels to your machine.
-- `--device-adb-server HOST:PORT` — point at a non-default ADB server on the *device side* (default `localhost:5037`).
-- `--host-adb-server HOST:PORT` — same, but for the *host side*.
+- `--device-adb-server HOST:PORT` — point at a non-default ADB server on the _device side_ (default `localhost:5037`).
+- `--host-adb-server HOST:PORT` — same, but for the _host side_.
 
 The bridged device shows up in `adb devices -l` with `product:<name>@<hostname>` so you can distinguish it from a direct USB connection to the same phone.
