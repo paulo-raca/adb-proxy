@@ -26,8 +26,6 @@ adbproxy = "adbproxy:main"
 
 [dependency-groups]
 dev = [
-    "ruff>=0.17.8",
-    "ty>=1.5.0",
     "types-aiobotocore-devicefarm",
 ]
 
