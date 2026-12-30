@@ -1,4 +1,9 @@
 repos:
+  - repo: https://github.com/astral-sh/uv-pre-commit
+    rev: 0.14.0
+    hooks:
+      - id: uv-lock
+
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.8
     hooks:
@@ -6,17 +11,17 @@ repos:
         args: [--fix]
       - id: ruff-format
 
-  - repo: https://github.com/astral-sh/uv-pre-commit
-    rev: 0.14.0
-    hooks:
-      - id: uv-lock
-
   - repo: https://github.com/astral-sh/ty-pre-commit
     # ty version.
     rev: v1.5.0
     hooks:
       - id: ty
         args: [--locked, --all-extras]
+
+  - repo: https://github.com/rbubley/mirrors-prettier
+    rev: v3.10.3
+    hooks:
+      - id: prettier
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -27,8 +32,3 @@ repos:
       - id: check-toml
       - id: check-yaml
       - id: check-json
-
-  - repo: https://github.com/rbubley/mirrors-prettier
-    rev: v3.10.3
-    hooks:
-      - id: prettier
