@@ -30,6 +30,7 @@ from typing import Any, Awaitable, Callable, Coroutine
 
 import asyncssh
 from asyncssh import SSHClientConnection
+from asyncssh.connection import SSHConnection
 
 from .endpoint import Endpoint, StreamReader, StreamWriter, spawn
 from .util import hostport, ssh_uri
@@ -533,7 +534,10 @@ async def listen_reverse(
 
     connections: set[asyncio.Task[None]] = set()
 
-    async def on_connected(ssh_client: asyncssh.SSHClientConnection) -> None:
+    async def on_connected(ssh_client: SSHConnection) -> None:
+        # asyncssh types acceptors with the base class; a reverse listener always passes a client connection
+        assert isinstance(ssh_client, asyncssh.SSHClientConnection)
+
         async def connect_task() -> None:
             attach_opts = ssh_client.get_extra_info("attach_opts")
             async with ssh_client:
