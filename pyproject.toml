@@ -4,7 +4,7 @@ version = "1.1.1"
 description = "Proxy to access android devices attached to a remote machine via ADB"
 readme = "README.md"
 authors = [{ name = "Paulo Costa" }]
-requires-python = ">=3.10"
+requires-python = ">=3.14"
 dependencies = [
     "argcomplete>=3.9.3",
     "asyncssh>=2.25.0",
