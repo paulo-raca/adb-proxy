@@ -368,7 +368,9 @@ class AdbProxy:
                 old_listener.close()
 
             if self.streams:
-                await asyncio.wait([stream.close(send_close_cmd=False, quiet=True) for stream in self.streams.values()])
+                await asyncio.gather(
+                    *(stream.close(send_close_cmd=False, quiet=True) for stream in self.streams.values()), return_exceptions=True
+                )
 
             self.writer.close()
 

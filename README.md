@@ -29,7 +29,7 @@ When ADB-Proxy is running, the device appears to be attached to both computers.
 
 ## Installation
 
-Requires Python 3.10+. The easiest way is to install with [pipx](https://pipx.pypa.io/) or [uv](https://docs.astral.sh/uv/) from the git sources:
+Requires Python 3.14+. The easiest way is to install with [pipx](https://pipx.pypa.io/) or [uv](https://docs.astral.sh/uv/) from the git sources:
 
 ```bash
 pipx install 'git+https://github.com/paulo-raca/adb-proxy.git'
