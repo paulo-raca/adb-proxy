@@ -13,7 +13,7 @@ dependencies = [
 
 [project.optional-dependencies]
 devicefarm = [
-    "aiobotocore>=3.10.0",
+    "aiobotocore>=3.11.0",
     "botocore[crt]",
     "httpx>=0.29.0",
 ]
